@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>FuturePhone - Đăng ký</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/Register.css">
 </head>
 <body>
@@ -61,6 +63,9 @@
 <footer>
     © 2026 FuturePhone
 </footer>
+
+<!-- Bootstrap JS -->
+<script src="../../../bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

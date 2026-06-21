@@ -7,7 +7,14 @@ if(!isset($_SESSION['username']) || $_SESSION['role'] !== 'admin'){
 ?>
 <!DOCTYPE html>
 <html lang="vi">
-<link rel="stylesheet" href="../css/admin.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - FuturePhone</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
 
 <header class="navbar">
     <div class="logo">FuturePhone</div>
@@ -199,6 +206,9 @@ phoneItems.forEach(item => {
   });
 });
 </script>
+
+<!-- Bootstrap JS -->
+<script src="../../../bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -12,6 +12,9 @@ session_start(); // PHẢI ở đầu file
 
 <title>FuturePhone</title>
 
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="../../bootstrap/css/bootstrap.min.css">
+
 <link rel="stylesheet" href="css/FuturePhone.css">
 
 </head>
@@ -19,43 +22,43 @@ session_start(); // PHẢI ở đầu file
 <body>
 
 <header>
+  <div class="logo">FuturePhone</div>
 
-<div class="logo">FuturePhone</div>
+  <nav id="mainMenu">
+    <div class="menu-toggle" id="menuToggle">☰</div>
+    
+    <a class="nav-item active" id="homeBtn">Home</a>
 
-<!-- NÚT MENU MOBILE -->
+    <!-- DANH SÁCH ĐIỆN THOẠI -->
+    <div class="phone-dropdown">
+      <a id="phoneBtn" class="nav-item">Danh Sách Điện Thoại ▾</a>
+      <div id="phoneDropdown" class="phone-dropdown-menu">
+        <a href="pages/Brands.php?brand=samsung">SamSung</a>
+        <a href="pages/Brands.php?brand=apple">Apple</a>
+        <a href="pages/Brands.php?brand=vivo">Vivo</a>
+        <a href="pages/Brands.php?brand=oppo">Oppo</a>
+        <a href="pages/Brands.php?brand=xiaomi">Xiaomi</a>
+      </div>
+    </div>
 
+    <a class="nav-item" href="pages/Cart.php">Giỏ Hàng</a>
+    <a class="nav-item" href="pages/About.php">About</a>
+    <a class="nav-item" href="pages/Contact.php">Contact</a>
 
-<nav id="mainMenu">
-  <div class="menu-toggle" id="menuToggle">☰</div>
-  <a class="active" id="homeBtn">Home</a>
+    <?php
+    if(isset($_SESSION['username'])) {
+        echo '<a class="nav-item username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</a>';
+    } 
+    ?>
 
-  <!-- DANH SÁCH ĐIỆN THOẠI -->
-    <a id="phoneBtn">Danh Sách Điện Thoại ▾</a>
-        <ul id="phoneList" style="display:none; list-style:none; padding-left:15px; margin:5px 0;">
-            <li data-brand="samsung">SamSung</li>
-            <li data-brand="apple">Apple</li>
-            <li data-brand="vivo">Vivo</li>
-            <li data-brand="oppo">Oppo</li>
-            <li data-brand="xiaomi">Xiaomi</li>
-        </ul>
-  <a href="pages/Cart.php">Giỏ Hàng</a>
-  <a href="pages/About.php">About</a>
-  <a href="pages/Contact.php">Contact</a>
-  <?php
-  if(isset($_SESSION['username'])) {
-      // thêm data-role để JS biết role của user
-      echo '<p class="username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</p>';
-  } 
-  ?>
-  <?php
-  if(isset($_SESSION['username'])) {
-      echo '<a href="pages/Logout.php">Logout</a>';
-  } else {
-      echo '<a href="pages/Login.php">Login</a>';
-  }
-  ?>
-</nav>
-
+    <?php
+    if(isset($_SESSION['username'])) {
+        echo '<a class="nav-item" href="pages/Logout.php">Logout</a>';
+    } else {
+        echo '<a class="nav-item" href="pages/Login.php">Login</a>';
+    }
+    ?>
+  </nav>
 </header>
 
 
@@ -101,41 +104,18 @@ session_start(); // PHẢI ở đầu file
 
 
 <section class="info">
-
-<div class="info-box">
-
-<h3>Giới Thiệu</h3>
-
-<p>
-FuturePhone cung cấp thông tin mới nhất về
-các mẫu điện thoại sắp ra mắt.
-Hãy đăng nhập để xem chi tiết!
-</p>
-
-</div>
-
-<div class="info-box">
-
-<h3>Đăng Ký Thông Tin</h3>
-
-<p>
-Đăng ký tài khoản để nhận thông tin sớm
-nhất và đầy đủ về các siêu phẩm mới!
-</p>
-
-</div>
-
-<div class="info-box">
-
-<h3>Liên Hệ</h3>
-
-<p>
-Cần hỗ trợ? Hãy liên hệ với chúng tôi qua
-email hoặc điện thoại ngay!
-</p>
-
-</div>
-
+  <div class="info-box">
+    <h3>Giới Thiệu</h3>
+    <p>FuturePhone cung cấp thông tin mới nhất về các mẫu điện thoại sắp ra mắt. Hãy đăng nhập để xem chi tiết!</p>
+  </div>
+  <div class="info-box">
+    <h3>Đăng Ký Thông Tin</h3>
+    <p>Đăng ký tài khoản để nhận thông tin sớm nhất và đầy đủ về các siêu phẩm mới!</p>
+  </div>
+  <div class="info-box">
+    <h3>Liên Hệ</h3>
+    <p>Cần hỗ trợ? Hãy liên hệ với chúng tôi qua email hoặc điện thoại ngay!</p>
+  </div>
 </section>
 
 </div>
@@ -150,55 +130,57 @@ FuturePhone © 2026. All rights reserved.
 
 <script src="js/FuturePhone.js"></script>
 
+<!-- Bootstrap JS -->
+<script src="../../bootstrap/js/bootstrap.bundle.min.js"></script>
+
 <script>
-// MENU NAVIGATION
-const homeBtn = document.getElementById("homeBtn");
-const phoneBtn = document.getElementById("phoneBtn");
-const phoneList = document.getElementById("phoneList");
-
-homeBtn.onclick = function() {
-  homeBtn.classList.add("active");
-  phoneBtn.classList.remove("active");
-};
-
-// MENU MOBILE
+// MENU TOGGLE (Mobile)
 const menuToggle = document.getElementById("menuToggle");
-const menu = document.getElementById("mainMenu");
+const mainMenu = document.getElementById("mainMenu");
 
-menuToggle.onclick = function() {
-  menu.classList.toggle("show");
-};
-
-// DANH SÁCH ĐIỆN THOẠI
-phoneBtn.addEventListener("click", function() {
-  phoneList.style.display = (phoneList.style.display === "none") ? "block" : "none";
-  phoneBtn.classList.add("active");
-  homeBtn.classList.remove("active");
+menuToggle.addEventListener("click", function(e) {
+  e.stopPropagation();
+  mainMenu.classList.toggle("show");
 });
 
-// CLICK VÀO HÃNG CHUYỂN TRANG
-const phoneItems = document.querySelectorAll("#phoneList li");
+// DROPDOWN TOGGLE
+const phoneBtn = document.getElementById("phoneBtn");
+const phoneDropdown = document.getElementById("phoneDropdown");
+const phoneDropdownWrapper = document.querySelector(".phone-dropdown");
 
-phoneItems.forEach(item => {
-  item.addEventListener("click", function() {
-    const brand = item.getAttribute("data-brand");
-    // Chuyển sang page chung, truyền brand qua query string
-    window.location.href = `pages/Brands.php?brand=${brand}`;
+phoneBtn.addEventListener("click", function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  phoneDropdown.classList.toggle("show");
+});
+
+// Close dropdown when clicking outside
+document.addEventListener("click", function(e) {
+  if (phoneDropdownWrapper && !phoneDropdownWrapper.contains(e.target)) {
+    phoneDropdown.classList.remove("show");
+  }
+});
+
+// HOME BUTTON
+const homeBtn = document.getElementById("homeBtn");
+homeBtn.addEventListener("click", function(e) {
+  e.preventDefault();
+  homeBtn.classList.add("active");
+  mainMenu.classList.remove("show");
+  phoneDropdown.classList.remove("show");
+});
+
+// USERNAME CLICK - Go to admin page if admin
+const usernameEl = document.querySelector('.username');
+if (usernameEl) {
+  usernameEl.style.cursor = "pointer";
+  usernameEl.addEventListener("click", function(e) {
+    e.preventDefault();
+    const role = usernameEl.getAttribute("data-role");
+    if (role === "admin") {
+      window.location.href = "pages/Admin.php";
+    }
   });
-});
-
-// CLICK VÀO USERNAME
-const usernameEl = document.querySelector('#mainMenu p.username');
-
-if(usernameEl) {
-    usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
-    usernameEl.addEventListener("click", () => {
-        const role = usernameEl.dataset.role;
-        if(role === "admin") {
-            window.location.href = "pages/Admin.php";
-        }
-        // nếu customer thì không làm gì
-    });
 }
 </script>
 

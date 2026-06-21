@@ -18,6 +18,9 @@ if (!isset($_SESSION['username'])) {
 
 <title>Chi tiết điện thoại</title>
 
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="../../../bootstrap/css/bootstrap.min.css">
+
 <link rel="stylesheet" href="../css/FuturePhone.css">
 <link rel="stylesheet" href="../css/phone_detail.css">
 
@@ -198,6 +201,9 @@ if(usernameEl) {
     });
 }
 </script>
+
+<!-- Bootstrap JS -->
+<script src="../../../bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 
