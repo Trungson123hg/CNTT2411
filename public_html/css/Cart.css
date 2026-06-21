@@ -1,0 +1,269 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Segoe UI, Arial;
+    background: #f3f4f6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    background: #d62828;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 60px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a.active {
+    border-bottom: 2px solid white;
+    padding-bottom: 4px;
+}
+
+.username {
+    font-size: 13px;
+}
+
+/* DROPDOWN */
+#phoneList {
+    position: absolute;
+    top: 100%;
+    left: 50px;
+    background: #e61e25;
+    width: 180px;
+    display: none;
+    border-radius: 5px;
+    z-index: 999;
+}
+
+#phoneList li {
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+#phoneList li:hover {
+    background: #c71a20;
+}
+
+/* MENU MOBILE */
+.menu-toggle {
+    font-size: 26px;
+    cursor: pointer;
+    display: none;
+}
+
+/* CONTAINER */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* CART BOX */
+.cart-box {
+    width: 800px;
+    max-width: 100%;
+    background: white;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.cart-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* TABLE */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table thead {
+    background: #d62828;
+    color: white;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+/* BUTTON DELETE */
+.btn-delete {
+    background: #d62828;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* TOTAL */
+.total {
+    text-align: right;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.total span {
+    font-weight: bold;
+}
+
+/* PAY BUTTON */
+.btn-pay {
+    width: 200px;
+    display: block;
+    margin: 20px auto 0;
+    background: #d62828;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    margin-top: auto;
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 16px;
+}
+
+/* Ẩn mặc định */
+#phoneList {
+    display: none;
+}
+
+/* Khi active */
+#phoneList.show {
+    display: block;
+}
+
+/* =========================
+   SHIPPING ADDRESS
+========================= */
+.shipping {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.shipping input {
+    width: 60%;
+    max-width: 400px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+/* hover */
+.shipping input:hover {
+    border-color: #888;
+}
+
+/* focus */
+.shipping input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+@media (max-width: 768px) {
+
+    header {
+        padding: 14px 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    nav a {
+        display: none;
+        width: 100%;
+    }
+
+    nav.show a {
+        display: block;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    #phoneList {
+        left: 0;
+        width: 100%;
+    }
+
+    /* TABLE RESPONSIVE */
+    .cart-table th,
+    .cart-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .cart-box {
+        padding: 15px;
+    }
+
+    .btn-pay {
+        width: 100%;
+    }
+}
+

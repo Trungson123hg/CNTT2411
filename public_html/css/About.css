@@ -1,0 +1,194 @@
+/* Reset & Cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f1e9f5; /* Nền tím nhạt */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navigation */
+.navbar {
+    background-color: #e61e25; /* Màu đỏ chủ đạo */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: relative;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#mainMenu {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+#mainMenu p {
+    margin-left: 20px; /* khoảng cách so với link trước đó */
+    color: white;
+    font-size: 14px;
+}
+
+#mainMenu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 20px;
+    display: inline-block;
+    padding: 5px 0;
+    cursor: pointer;
+    position: relative;
+}
+
+#mainMenu a.active {
+    border-bottom: 2px solid white;
+    font-weight: bold;
+}
+
+/* Dropdown Danh Sách Điện Thoại */
+#phoneList {
+    position: absolute;
+    top: 100%; /* nằm dưới thẻ Danh Sách Điện Thoại */
+    left: 70px;
+    background: #e61e25;
+    width: 180px;
+    display: none;
+    padding: 5px 0;
+    border-radius: 5px;
+    z-index: 999;
+}
+
+#phoneList li {
+    padding: 10px 15px;
+    color: white;
+    cursor: pointer;
+}
+
+#phoneList li:hover {
+    background-color: #c71a20;
+}
+
+/* ===================== */
+/* NỘI DUNG CHÍNH / CARD */
+/* ===================== */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.about-card {
+    background: white;
+    width: 100%;
+    max-width: 850px;
+    padding: 50px 60px;
+    border-radius: 10px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.about-card h1 {
+    font-size: 26px;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.line-break {
+    border: 0;
+    border-top: 1px solid #eeeeee;
+    margin-bottom: 40px;
+}
+
+.content-text {
+    text-align: left;
+}
+
+.content-text p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.content-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===================== */
+/* FOOTER */
+/* ===================== */
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    background-color: #f1e9f5;
+}
+
+.menu-toggle{
+display:none;
+}
+
+/* ===================== */
+/* MOBILE RESPONSIVE */
+/* ===================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 25px;
+    }
+
+    #mainMenu a {
+        margin-left: 0;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .about-card {
+        padding: 30px 25px;
+    }
+
+    .about-card h1 {
+        font-size: 22px;
+    }
+
+    .content-text p {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 15px 15px;
+    }
+
+    .about-card {
+        padding: 20px 15px;
+    }
+
+    .about-card h1 {
+        font-size: 20px;
+    }
+
+    .content-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}

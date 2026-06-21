@@ -1,0 +1,129 @@
+<?php
+session_start(); // PHẢI ở đầu file
+?>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePhone - Contact</title>
+    <link rel="stylesheet" href="../css/Contact.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">FuturePhone</div>
+
+    <!-- Nút menu mobile -->
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <nav id="mainMenu">
+        <a id="homeBtn" href="../FuturePhone.php">Home</a>
+        <a id="phoneBtn">Danh Sách Điện Thoại ▾</a>
+        <ul id="phoneList" style="display:none; list-style:none; padding-left:15px; margin:5px 0;">
+            <li data-brand="samsung">SamSung</li>
+            <li data-brand="apple">Apple</li>
+            <li data-brand="vivo">Vivo</li>
+            <li data-brand="oppo">Oppo</li>
+            <li data-brand="xiaomi">Xiaomi</li>
+        </ul>
+        <a href="Cart.php">Giỏ Hàng</a>
+        <a href="About.php">About</a>
+        <a href="#" class="active">Contact</a>
+          <?php
+        if(isset($_SESSION['username'])) {
+            // thêm data-role để JS biết role của user
+            echo '<p class="username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</p>';
+        } 
+        ?>
+        <?php
+        if(isset($_SESSION['username'])) {
+            echo '<a href="Logout.php">Logout</a>';
+        } else {
+            echo '<a href="Login.php">Login</a>';
+        }
+        ?>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="content-card">
+        <h1>Liên Hệ FuturePhone</h1>
+        <hr class="divider">
+        
+        <div class="text-content">
+            <p>Email: support@futurephone.com</p>
+            <p>Điện thoại: 0123 456 789</p>
+            <p>Địa chỉ: 123 Đường Công Nghệ, Quận 1, TP. HCM</p>
+        </div>
+
+        <div class="contact-form">
+            <h2>Gửi tin nhắn cho chúng tôi</h2>
+            <form action="#" method="POST">
+                <input type="text" name="name" placeholder="Họ và tên" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="message" placeholder="Nội dung" rows="5" required></textarea>
+                <button type="submit">Gửi</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 FuturePhone
+</footer>
+
+<script>
+// ========================
+// MENU NAVIGATION & MOBILE
+// ========================
+const homeBtn = document.getElementById("homeBtn");
+const phoneBtn = document.getElementById("phoneBtn");
+const phoneList = document.getElementById("phoneList");
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("mainMenu");
+
+// Chọn Home
+homeBtn.onclick = function() {
+  homeBtn.classList.add("active");
+  phoneBtn.classList.remove("active");
+};
+
+// Toggle menu mobile
+menuToggle.onclick = function() {
+  menu.classList.toggle("show");
+};
+
+// Click Danh Sách Điện Thoại
+phoneBtn.addEventListener("click", function() {
+  phoneList.style.display = (phoneList.style.display === "none") ? "block" : "none";
+  phoneBtn.classList.add("active");
+  homeBtn.classList.remove("active");
+});
+
+// Chọn hãng điện thoại chuyển trang
+const phoneItems = document.querySelectorAll("#phoneList li");
+phoneItems.forEach(item => {
+  item.addEventListener("click", function() {
+    const brand = item.getAttribute("data-brand");
+    window.location.href = `Brands.php?brand=${brand}`;
+  });
+});
+
+// CLICK VÀO USERNAME
+const usernameEl = document.querySelector('#mainMenu p.username');
+
+if(usernameEl) {
+    usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
+    usernameEl.addEventListener("click", () => {
+        const role = usernameEl.dataset.role;
+        if(role === "admin") {
+            window.location.href = "Admin.php";
+        }
+        // nếu customer thì không làm gì
+    });
+}
+</script>
+
+</body>
+</html>
