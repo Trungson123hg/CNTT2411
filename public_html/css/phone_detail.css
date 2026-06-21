@@ -1,116 +1,109 @@
-.detail-container{
-width:1100px;
-margin:40px auto;
-background:white;
-padding:30px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,0.1);
+/* CONTAINER CHI TIẾT SẢN PHẨM CHỐNG TRÀN */
+.detail-container {
+    width: 95%;
+    max-width: 1100px; /* Co giãn tự động linh hoạt từ 0px đến 1100px */
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
-.detail-top{
-display:flex;
-gap:40px;
-align-items:flex-start;
+/* ĐỔI FLEXBOX THÀNH PHẢN HỒI LƯU HOẠT */
+.detail-top {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
 }
 
-.detail-top img{
-width:350px;
+/* ẢNH SẢN PHẨM CO GIÃN THEO KHUNG */
+.detail-top img {
+    width: 350px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
 }
 
-.right-side{
-display:flex;
-gap:40px;
-flex:1;
+/* SIDE PHẢI CHỨA THÔNG TIN & MÔ TẢ */
+.right-side {
+    display: flex;
+    gap: 40px;
+    flex: 1;
 }
 
-.detail-info{
-background:#f5f5f5;
-padding:20px;
-border-radius:10px;
-width:220px;
+/* BOX THÔNG SỐ KỸ THUẬT */
+.detail-info {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    width: 240px;
+    flex-shrink: 0; /* Giữ nguyên kích thước box thông tin trên màn hình lớn */
 }
 
-.detail-info p{
-margin:10px 0;
+.detail-info p {
+    margin: 12px 0;
+    font-size: 14px;
+    color: #333;
 }
 
-.description{
-margin-top:0;
-flex:1;
+/* PHẦN MÔ TẢ */
+.description {
+    margin-top: 0;
+    flex: 1;
+    line-height: 1.6;
+    color: #555;
 }
 
-.quantity{
-margin-top:15px;
-font-size:16px;
-font-weight:bold;
-color:#333;
-background:#f5f5f5;
-padding:10px 15px;
-border-radius:8px;
-display:inline-block;
+.description h2 {
+    margin-bottom: 15px;
+    color: #222;
 }
 
-.register-box{
-margin-top:40px;
-max-width:500px;
+/* SỐ LƯỢNG KHO */
+.quantity {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    background: #f5f5f5;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: inline-block;
 }
 
-.register-box form{
-display:flex;
-flex-direction:column;
-gap:15px;
+.register-box {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 500px;
 }
 
-.register-box input{
-padding:12px;
-border-radius:8px;
-border:1px solid #ccc;
-font-size:16px;
+/* ======================================= */
+/* RESPONSIVE CHO MÀN HÌNH ĐIỆN THOẠI & TABLET */
+/* ======================================= */
+@media (max-width: 992px) {
+    .right-side {
+        flex-direction: column; /* Xếp dọc Thông số và Mô tả trên Tablet */
+        gap: 20px;
+    }
+    
+    .detail-info {
+        width: 100%; /* Tràn full hàng */
+    }
 }
 
-.register-box button{
-padding:14px;
-background:#d71920;
-color:white;
-border:none;
-border-radius:10px;
-font-size:18px;
-font-weight:bold;
-cursor:pointer;
-}
+@media (max-width: 768px) {
+    .detail-container {
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
 
-#order-quantity {
-    pointer-events: none;
-}
+    .detail-top {
+        flex-direction: column; /* Xếp dọc toàn bộ khối Ảnh và khối Thông tin */
+        align-items: center;
+        gap: 25px;
+    }
 
-
-/* ===================== */
-/* MOBILE RESPONSIVE */
-/* ===================== */
-
-@media (max-width:768px){
-
-.detail-container{
-width:95%;
-padding:20px;
-}
-
-.detail-top{
-flex-direction:column;
-align-items:center;
-}
-
-.detail-top img{
-width:220px;
-}
-
-.right-side{
-flex-direction:column;
-width:100%;
-}
-
-.detail-info{
-width:100%;
-}
-
+    .detail-top img {
+        width: 280px; /* Thu nhỏ ảnh vừa vặn mobile */
+    }
 }

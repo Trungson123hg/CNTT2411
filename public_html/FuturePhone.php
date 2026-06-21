@@ -7,12 +7,10 @@ session_start(); // PHẢI ở đầu file
 <head>
 <meta charset="UTF-8">
 
-<!-- QUAN TRỌNG CHO MOBILE -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>FuturePhone</title>
 
-<!-- Bootstrap CSS -->
 <link rel="stylesheet" href="../../bootstrap/css/bootstrap.min.css">
 
 <link rel="stylesheet" href="css/FuturePhone.css">
@@ -23,13 +21,12 @@ session_start(); // PHẢI ở đầu file
 
 <header>
   <div class="logo">FuturePhone</div>
+  
+  <div class="menu-toggle" id="menuToggle">☰</div>
 
   <nav id="mainMenu">
-    <div class="menu-toggle" id="menuToggle">☰</div>
-    
     <a class="nav-item active" id="homeBtn">Home</a>
 
-    <!-- DANH SÁCH ĐIỆN THOẠI -->
     <div class="phone-dropdown">
       <a id="phoneBtn" class="nav-item">Danh Sách Điện Thoại ▾</a>
       <div id="phoneDropdown" class="phone-dropdown-menu">
@@ -61,8 +58,6 @@ session_start(); // PHẢI ở đầu file
   </nav>
 </header>
 
-
-<!-- NỘI DUNG CHÍNH -->
 
 <div id="mainContent">
 
@@ -130,7 +125,6 @@ FuturePhone © 2026. All rights reserved.
 
 <script src="js/FuturePhone.js"></script>
 
-<!-- Bootstrap JS -->
 <script src="../../bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <script>
@@ -186,5 +180,3 @@ if (usernameEl) {
 
 </body>
 </html>
-
-

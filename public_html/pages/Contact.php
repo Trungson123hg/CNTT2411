@@ -9,43 +9,49 @@ session_start(); // PHẢI ở đầu file
     <title>FuturePhone - Contact</title>
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../../bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/FuturePhone.css">
     <link rel="stylesheet" href="../css/Contact.css">
 </head>
 <body>
 
-<header class="navbar">
-    <div class="logo">FuturePhone</div>
+<header>
+  <div class="logo">FuturePhone</div>
 
-    <!-- Nút menu mobile -->
+  <nav id="mainMenu">
     <div class="menu-toggle" id="menuToggle">☰</div>
+    
+    <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
 
-    <nav id="mainMenu">
-        <a id="homeBtn" href="../FuturePhone.php">Home</a>
-        <a id="phoneBtn">Danh Sách Điện Thoại ▾</a>
-        <ul id="phoneList" style="display:none; list-style:none; padding-left:15px; margin:5px 0;">
-            <li data-brand="samsung">SamSung</li>
-            <li data-brand="apple">Apple</li>
-            <li data-brand="vivo">Vivo</li>
-            <li data-brand="oppo">Oppo</li>
-            <li data-brand="xiaomi">Xiaomi</li>
-        </ul>
-        <a href="Cart.php">Giỏ Hàng</a>
-        <a href="About.php">About</a>
-        <a href="#" class="active">Contact</a>
-          <?php
-        if(isset($_SESSION['username'])) {
-            // thêm data-role để JS biết role của user
-            echo '<p class="username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</p>';
-        } 
-        ?>
-        <?php
-        if(isset($_SESSION['username'])) {
-            echo '<a href="Logout.php">Logout</a>';
-        } else {
-            echo '<a href="Login.php">Login</a>';
-        }
-        ?>
-    </nav>
+    <!-- DANH SÁCH ĐIỆN THOẠI -->
+    <div class="phone-dropdown">
+      <a id="phoneBtn" class="nav-item">Danh Sách Điện Thoại ▾</a>
+      <div id="phoneDropdown" class="phone-dropdown-menu">
+        <a href="Brands.php?brand=samsung">SamSung</a>
+        <a href="Brands.php?brand=apple">Apple</a>
+        <a href="Brands.php?brand=vivo">Vivo</a>
+        <a href="Brands.php?brand=oppo">Oppo</a>
+        <a href="Brands.php?brand=xiaomi">Xiaomi</a>
+      </div>
+    </div>
+
+    <a class="nav-item" href="Cart.php">Giỏ Hàng</a>
+    <a class="nav-item" href="About.php">About</a>
+    <a class="nav-item active" href="Contact.php">Contact</a>
+
+    <?php
+    if(isset($_SESSION['username'])) {
+        echo '<a class="nav-item username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</a>';
+    } else {
+        echo '<a class="nav-item" href="Login.php">Login</a>';
+    }
+    ?>
+
+    <?php
+    if(isset($_SESSION['username'])) {
+        echo '<a class="nav-item" href="Logout.php">Logout</a>';
+    }
+    ?>
+  </nav>
 </header>
 
 <main class="container">
