@@ -22,6 +22,10 @@ session_start(); // PHẢI ở đầu file
 <header>
   <div class="logo">FuturePhone</div>
   
+  <div class="search-box">
+    <input type="search" id="productSearch" placeholder="Tìm điện thoại"> 
+    <div id="searchSuggestions" class="search-suggestions"></div>
+  </div>
   <div class="menu-toggle" id="menuToggle">☰</div>
 
   <nav id="mainMenu">

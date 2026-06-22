@@ -10,7 +10,9 @@ function getBrandFromURL() {
 // Load điện thoại theo brand
 async function loadPhones() {
   const brand = getBrandFromURL();
-  const url = brand ? `../api/getbrand.php?brand=${brand}` : "../api/getbrand.php";
+  const url = brand
+    ? `../api/getbrand.php?brand=${brand}`
+    : "../api/getbrand.php";
   const response = await fetch(url);
   phones = await response.json();
   start = 0; // reset slide
@@ -29,7 +31,7 @@ function render() {
     const p = phones[index];
 
     container.innerHTML += `
-      <div class="card">
+      <div class="product-card">
         <img src="${p.image}" alt="${p.name}">
         <h4>${p.name}</h4>
         <p>Ngày ra mắt: ${p.date}</p>

@@ -1,263 +1,355 @@
 /* BODY */
 body {
-    margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f3f4f6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* HEADER */
 header {
-    background: #d62828;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 60px;
-    position: relative;
+  background: #d62828;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 60px;
+  position: relative;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
+  font-size: 24px;
+  font-weight: bold;
 }
 
 nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    cursor: pointer;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
 }
 
 nav a.active {
-    border-bottom: 2px solid white;
-    padding-bottom: 4px;
+  border-bottom: 2px solid white;
+  padding-bottom: 4px;
 }
 
 /* Dropdown Danh Sách Điện Thoại */
 #phoneList {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: #e61e25;
-    width: 180px;
-    display: none;
-    padding: 5px 0;
-    border-radius: 5px;
-    z-index: 999;
-    list-style: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #e61e25;
+  width: 180px;
+  display: none;
+  padding: 5px 0;
+  border-radius: 5px;
+  z-index: 999;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
 #phoneList li {
-    padding: 10px 15px;
-    color: white;
-    cursor: pointer;
-}
-
-#phoneList li:hover {
-    background-color: #c71a20;
+  padding: 10px 15px;
+  color: white;
+  cursor: pointer;
 }
 
 /* MENU MOBILE */
 .menu-toggle {
-    font-size: 26px;
-    cursor: pointer;
-    display: none;
-    color: white;
+  font-size: 26px;
+  cursor: pointer;
+  display: none;
+  color: white;
 }
 
 /* MAIN CONTENT */
 #mainContent {
-    flex: 1;
+  flex: 1;
 }
 
 /* HERO */
 .hero {
-    height: 350px;
-    background: url("../images/background.jpg") center/cover no-repeat;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
-    position: relative;
-    padding: 0 20px;
+  height: 350px;
+  background: url("../images/background.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  position: relative;
+  padding: 0 20px;
 }
 
 .hero::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.35);
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .hero-content {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin: 0;
+  font-size: 42px;
+  margin: 0;
 }
 
 .hero p {
-    margin-top: 8px;
-    font-size: 16px;
+  margin-top: 8px;
+  font-size: 16px;
 }
 
 /* PRODUCTS CONTAINER & GRID */
 .products {
-    padding: 40px 20px;
-    text-align: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
+  padding: 40px 20px;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .products h2 {
-    font-size: 24px;
-    margin-bottom: 30px;
+  font-size: 24px;
+  margin-bottom: 30px;
 }
 
 /* Đổi Slider cứng thành Flex Grid tự động xuống dòng mượt mà */
+.slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
 .product-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    width: 100%;
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  max-width: 1100px;
+  overflow: hidden;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+/* ARROW BUTTONS */
+.arrow {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #e5e7eb;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.arrow:hover {
+  background: #d1d5db;
 }
 
 /* CARD SẢN PHẨM */
-.card {
-    width: 220px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-    padding: 15px;
-    text-align: center;
-    transition: transform 0.2s;
+.product-card {
+  min-width: 210px;
+  width: 210px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.card:hover {
-    transform: translateY(-4px);
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.card img {
-    width: 100%;
-    height: 180px;
-    object-fit: contain;
+.product-card img {
+  width: 170px;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
 }
 
-.card h4 {
-    margin: 12px 0 6px;
-    font-size: 15px;
-    color: #333;
+.product-card h4 {
+  margin: 10px 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
 }
 
-.card p {
-    font-size: 14px;
-    color: #d62828;
-    font-weight: bold;
+.product-card p {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 5px 0;
 }
 
-.card button {
-    background: #d62828;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    margin-top: 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    width: 100%;
-    font-weight: 500;
+.product-card button {
+  background: #d62828;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin-top: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  width: 100%;
+  transition: background 0.3s ease;
 }
 
-.card button:hover {
-    background: #b51e1e;
+.product-card button:hover {
+  background: #b81e1e;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  background: #eeeeee;
+  padding: 35px;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.info-box {
+  width: 260px;
+}
+
+.info-box h3 {
+  margin-bottom: 10px;
 }
 
 /* FOOTER */
+
 footer {
-    margin-top: auto;
-    background: #2c3e50;
-    color: white;
-    text-align: center;
-    padding: 16px;
+  margin-top: auto;
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
 }
 
 /* ============================= */
 /* RESPONSIVE MOBILE */
 /* ============================= */
 @media (max-width: 768px) {
-    header {
-        padding: 14px 20px;
-    }
+  header {
+    padding: 14px 20px;
+  }
 
-    .menu-toggle {
-        display: block;
-    }
+  .menu-toggle {
+    display: block;
+  }
 
-    nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        background: #d62828;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        padding: 15px;
-        z-index: 999;
-        gap: 10px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
+  nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #d62828;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 15px;
+    z-index: 999;
+    gap: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
 
-    nav.show {
-        display: flex;
-    }
+  nav.show {
+    display: flex;
+  }
 
-    nav a {
-        width: 100%;
-        padding: 10px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
+  nav a {
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
 
-    #phoneList {
-        position: static;
-        width: 100%;
-        background: rgba(0,0,0,0.1);
-        padding-left: 15px;
-    }
+  #phoneList {
+    position: static;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    padding-left: 15px;
+  }
 
-    .hero h1 {
-        font-size: 32px;
-    }
+  .hero h1 {
+    font-size: 32px;
+  }
 
-    .products {
-        padding: 20px 10px;
-    }
+  .products {
+    padding: 20px 0;
+  }
 
-    .card {
-        width: calc(50% - 10px); /* Hiển thị dạng 2 cột cực đẹp trên điện thoại */
-        min-width: 140px;
-    }
+  .product-container {
+    max-width: 100%;
+    padding: 0 15px;
+    gap: 10px;
+    overflow: hidden;
+    flex-wrap: nowrap;
+  }
+
+  .product-card {
+    min-width: 160px;
+    width: 160px;
+    padding: 12px;
+  }
+
+  .product-card img {
+    width: 130px;
+    height: 140px;
+  }
+
+  .slider {
+    gap: 10px;
+  }
+
+  .arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+  .info {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 10px;
+  }
+
+  .info-box {
+    margin-bottom: 15px;
+    text-align: center;
+  }
 }
 
-@media (max-width: 480px) {
-    .card {
-        width: 100%; /* Màn hình quá nhỏ hiển thị 1 cột */
-    }
+@media (max-width: 576px) {
+  .product-card {
+    min-width: 140px;
+    width: 140px;
+  }
+
+  .product-card img {
+    width: 110px;
+    height: 120px;
+  }
 }

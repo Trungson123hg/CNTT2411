@@ -16,9 +16,9 @@ session_start(); // PHẢI ở đầu file
 
 <header>
   <div class="logo">FuturePhone</div>
+  <div class="menu-toggle" id="menuToggle">☰</div>
 
   <nav id="mainMenu">
-    <div class="menu-toggle" id="menuToggle">☰</div>
     
     <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
 
