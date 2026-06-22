@@ -21,12 +21,12 @@ if (!isset($_SESSION['username'])) {
 <header>
     <div class="logo">FuturePhone</div>
 
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
     <nav id="mainMenu">
-        <div class="menu-toggle" id="menuToggle">☰</div>
+        <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
 
-        <a id="homeBtn" href="../FuturePhone.php">Home</a>
-
-        <a id="phoneBtn">Danh Sách Điện Thoại ▾</a>
+        <a class="nav-item" id="phoneBtn">Danh Sách Điện Thoại ▾</a>
 
         <ul id="phoneList" style="display:none;">
             <li data-brand="samsung">Samsung</li>
@@ -36,19 +36,19 @@ if (!isset($_SESSION['username'])) {
             <li data-brand="xiaomi">Xiaomi</li>
         </ul>
 
-        <a href="Cart.php" class="active">Giỏ Hàng</a>
-        <a href="About.php">About</a>
-        <a href="Contact.php">Contact</a>
+        <a class="nav-item active" href="Cart.php">Giỏ Hàng</a>
+        <a class="nav-item" href="About.php">About</a>
+        <a class="nav-item" href="Contact.php">Contact</a>
 
          <?php
         if(isset($_SESSION['username'])) {
             // thêm data-role để JS biết role của user
-            echo '<p class="username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</p>';
+            echo '<a class="nav-item username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</a>';
         } 
         ?>
 
         <?php
-        echo '<a href="Logout.php">Logout</a>';
+        echo '<a class="nav-item" href="Logout.php">Logout</a>';
         ?>
     </nav>
 </header>
@@ -133,7 +133,7 @@ phoneItems.forEach(item => {
 });
 
 // CLICK VÀO USERNAME
-const usernameEl = document.querySelector('#mainMenu p.username');
+const usernameEl = document.querySelector('#mainMenu .username');
 
 if(usernameEl) {
     usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
@@ -145,6 +145,20 @@ if(usernameEl) {
         // nếu customer thì không làm gì
     });
 }
+
+// Ẩn menu khi người dùng cuộn hoặc tương tác (wheel/touch)
+function hideMenuOnInteraction() {
+    if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+    if (phoneList && phoneList.style) phoneList.style.display = 'none';
+}
+
+document.addEventListener('scroll', hideMenuOnInteraction, { passive: true });
+document.addEventListener('wheel', hideMenuOnInteraction, { passive: true });
+document.addEventListener('touchmove', hideMenuOnInteraction, { passive: true });
+
+document.querySelectorAll('.cart-box, .container').forEach(el => {
+    el.addEventListener('scroll', hideMenuOnInteraction, { passive: true });
+});
 </script>
 
 </body>

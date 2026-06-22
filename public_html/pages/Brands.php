@@ -20,12 +20,12 @@ session_start(); // PHẢI ở đầu file
 <div class="logo">FuturePhone</div>
 
 <!-- NÚT MENU MOBILE -->
+<div class="menu-toggle" id="menuToggle">☰</div>
 <nav id="mainMenu">
-  <div class="menu-toggle" id="menuToggle">☰</div>
-  <a id="homeBtn" href="../FuturePhone.php">Home</a>
+  <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
 
   <!-- DANH SÁCH ĐIỆN THOẠI -->
-  <a id="phoneBtn">Danh Sách Điện Thoại ▾</a>
+  <a class="nav-item" id="phoneBtn">Danh Sách Điện Thoại ▾</a>
   <ul class="active" id="phoneList" style="display:none; list-style:none; padding-left:15px; margin:5px 0;">
       <li data-brand="samsung">Samsung</li>
       <li data-brand="apple">Apple</li>
@@ -34,21 +34,21 @@ session_start(); // PHẢI ở đầu file
       <li data-brand="xiaomi">Xiaomi</li>
   </ul>
 
-  <a href="Cart.php">Giỏ Hàng</a>
-  <a href="About.php">About</a>
-  <a href="Contact.php">Contact</a>
+  <a class="nav-item" href="Cart.php">Giỏ Hàng</a>
+  <a class="nav-item" href="About.php">About</a>
+  <a class="nav-item" href="Contact.php">Contact</a>
 
   <?php
-  if(isset($_SESSION['username'])) {
+    if(isset($_SESSION['username'])) {
       // thêm data-role để JS biết role của user
-      echo '<p class="username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</p>';
-  } 
+      echo '<a class="nav-item username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</a>';
+    } 
   ?>
 
   <?php
   if(isset($_SESSION['username'])) {
       
-      echo '<a href="Logout.php">Logout</a>';
+      echo '<a class="nav-item" href="Logout.php">Logout</a>';
   } else {
       echo '<a href="Login.php">Login</a>';
   }
@@ -143,17 +143,17 @@ document.querySelectorAll("#phoneList li").forEach(item => {
 });
 
 // CLICK VÀO USERNAME
-const usernameEl = document.querySelector('#mainMenu p.username');
+const usernameEl = document.querySelector('#mainMenu .username');
 
 if(usernameEl) {
-    usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
-    usernameEl.addEventListener("click", () => {
-        const role = usernameEl.dataset.role;
-        if(role === "admin") {
-            window.location.href = "Admin.php";
-        }
-        // nếu customer thì không làm gì
-    });
+  usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
+  usernameEl.addEventListener("click", () => {
+    const role = usernameEl.dataset.role;
+    if(role === "admin") {
+      window.location.href = "Admin.php";
+    }
+    // nếu customer thì không làm gì
+  });
 }
 </script>
 

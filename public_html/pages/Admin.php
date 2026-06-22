@@ -23,8 +23,8 @@ if(!isset($_SESSION['username']) || $_SESSION['role'] !== 'admin'){
     <div class="menu-toggle" id="menuToggle">☰</div>
 
     <nav id="mainMenu">
-        <a id="homeBtn" href="../FuturePhone.php">Home</a>
-        <a id="phoneBtn">Danh Sách Điện Thoại ▾</a>
+        <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
+        <a class="nav-item" id="phoneBtn">Danh Sách Điện Thoại ▾</a>
         <ul id="phoneList" style="display:none; list-style:none; padding-left:15px; margin:5px 0;">
             <li data-brand="samsung">SamSung</li>
             <li data-brand="apple">Apple</li>
@@ -32,19 +32,19 @@ if(!isset($_SESSION['username']) || $_SESSION['role'] !== 'admin'){
             <li data-brand="oppo">Oppo</li>
             <li data-brand="xiaomi">Xiaomi</li>
         </ul>
-        <a href="Cart.php">Giỏ Hàng</a>
-        <a href="About.php">About</a>
-        <a href="Contact.php">Contact</a>
+        <a class="nav-item" href="Cart.php">Giỏ Hàng</a>
+        <a class="nav-item" href="About.php">About</a>
+        <a class="nav-item" href="Contact.php">Contact</a>
          <?php
         if(isset($_SESSION['username'])) {
-            echo '<p>' . $_SESSION['username'] . '</p>';
+            echo '<a class="nav-item username">' . $_SESSION['username'] . '</a>';
         } 
         ?>
         <?php
         if(isset($_SESSION['username'])) {
-            echo '<a href="Logout.php">Logout</a>';
+            echo '<a class="nav-item" href="Logout.php">Logout</a>';
         } else {
-            echo '<a href="Login.php">Login</a>';
+            echo '<a class="nav-item" href="Login.php">Login</a>';
         }
         ?>
     </nav>
@@ -204,6 +204,31 @@ phoneItems.forEach(item => {
     const brand = item.getAttribute("data-brand");
     window.location.href = `Brands.php?brand=${brand}`;
   });
+});
+// Ẩn menu khi người dùng lướt/trượt trang để không che nội dung
+window.addEventListener('scroll', function() {
+    if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+    if (phoneList && phoneList.style) phoneList.style.display = 'none';
+});
+
+// Mobile touch move
+window.addEventListener('touchmove', function() {
+    if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+    if (phoneList && phoneList.style) phoneList.style.display = 'none';
+});
+
+// Hide menu on wheel (mouse scroll) anywhere
+function hideMenuOnInteraction() {
+    if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+    if (phoneList && phoneList.style) phoneList.style.display = 'none';
+}
+
+document.addEventListener('wheel', hideMenuOnInteraction, { passive: true });
+document.addEventListener('touchmove', hideMenuOnInteraction, { passive: true });
+
+// Also listen for scroll on any scrollable containers like table-box
+document.querySelectorAll('.table-box, .product-container, .popup, #mainContent').forEach(el => {
+    el.addEventListener('scroll', hideMenuOnInteraction, { passive: true });
 });
 </script>
 

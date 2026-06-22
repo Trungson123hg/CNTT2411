@@ -37,29 +37,31 @@ if (!isset($_SESSION['username'])) {
     <div class="menu-toggle" id="menuToggle">☰</div>
 
     <nav id="mainMenu">
-        <a id="homeBtn" href="../FuturePhone.php">Home</a>
-        <a a href="#" class="active" id="phoneBtn">Danh Sách Điện Thoại ▾</a>
-        <ul id="phoneList" style="display:none; list-style:none; padding-left:15px; margin:5px 0;">
-            <li data-brand="samsung">SamSung</li>
-            <li data-brand="apple">Apple</li>
-            <li data-brand="vivo">Vivo</li>
-            <li data-brand="oppo">Oppo</li>
-            <li data-brand="xiaomi">Xiaomi</li>
-        </ul>
-        <a href="Cart.php">Giỏ Hàng</a>
-        <a href="About.php">About</a>
-        <a href="Contact.php">Contact</a>
+      <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
+      <div class="phone-dropdown">
+        <a class="nav-item" href="#" id="phoneBtn">Danh Sách Điện Thoại ▾</a>
+        <div id="phoneDropdown" class="phone-dropdown-menu">
+          <a href="Brands.php?brand=samsung">SamSung</a>
+          <a href="Brands.php?brand=apple">Apple</a>
+          <a href="Brands.php?brand=vivo">Vivo</a>
+          <a href="Brands.php?brand=oppo">Oppo</a>
+          <a href="Brands.php?brand=xiaomi">Xiaomi</a>
+        </div>
+      </div>
+      <a class="nav-item" href="Cart.php">Giỏ Hàng</a>
+        <a class="nav-item" href="About.php">About</a>
+        <a class="nav-item" href="Contact.php">Contact</a>
           <?php
         if(isset($_SESSION['username'])) {
-            // thêm data-role để JS biết role của user
-            echo '<p class="username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</p>';
+          // thêm data-role để JS biết role của user
+          echo '<a class="nav-item username" data-role="' . $_SESSION['role'] . '">' . $_SESSION['username'] . '</a>';
         } 
         ?>
         <?php
         if(isset($_SESSION['username'])) {
-            echo '<a href="Logout.php">Logout</a>';
+          echo '<a class="nav-item" href="Logout.php">Logout</a>';
         } else {
-            echo '<a href="Login.php">Login</a>';
+          echo '<a class="nav-item" href="Login.php">Login</a>';
         }
         ?>
     </nav>
@@ -155,9 +157,10 @@ FuturePhone © 2026. All rights reserved.
 // ========================
 const homeBtn = document.getElementById("homeBtn");
 const phoneBtn = document.getElementById("phoneBtn");
-const phoneList = document.getElementById("phoneList");
 const menuToggle = document.getElementById("menuToggle");
 const menu = document.getElementById("mainMenu");
+const phoneDropdown = document.getElementById("phoneDropdown");
+const phoneDropdownWrapper = document.querySelector(".phone-dropdown");
 
 // Chọn Home
 homeBtn.onclick = function() {
@@ -170,35 +173,42 @@ menuToggle.onclick = function() {
   menu.classList.toggle("show");
 };
 
-
-// Click Danh Sách Điện Thoại
-phoneBtn.addEventListener("click", function() {
-  phoneList.style.display = (phoneList.style.display === "none") ? "block" : "none";
-  phoneBtn.classList.add("active");
-  homeBtn.classList.remove("active");
+// DROPDOWN TOGGLE (Danh Sách Điện Thoại)
+phoneBtn.addEventListener("click", function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  phoneDropdown.classList.toggle("show");
 });
 
-// Chọn hãng điện thoại chuyển trang
-const phoneItems = document.querySelectorAll("#phoneList li");
-phoneItems.forEach(item => {
-  item.addEventListener("click", function() {
-    const brand = item.getAttribute("data-brand");
-    window.location.href = `Brands.php?brand=${brand}`;
-  });
+// Close dropdown when clicking outside
+document.addEventListener("click", function(e) {
+  if (phoneDropdownWrapper && !phoneDropdownWrapper.contains(e.target)) {
+    phoneDropdown.classList.remove("show");
+  }
 });
+
+// Hide menu on scroll/wheel/touch
+function hideMenuOnInteraction() {
+  if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+  if (phoneDropdown && phoneDropdown.classList.contains('show')) phoneDropdown.classList.remove('show');
+}
+
+document.addEventListener('scroll', hideMenuOnInteraction, { passive: true });
+document.addEventListener('wheel', hideMenuOnInteraction, { passive: true });
+document.addEventListener('touchmove', hideMenuOnInteraction, { passive: true });
 
 // CLICK VÀO USERNAME
-const usernameEl = document.querySelector('#mainMenu p.username');
+const usernameEl = document.querySelector('#mainMenu .username');
 
 if(usernameEl) {
-    usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
-    usernameEl.addEventListener("click", () => {
-        const role = usernameEl.dataset.role;
-        if(role === "admin") {
-            window.location.href = "Admin.php";
-        }
-        // nếu customer thì không làm gì
-    });
+  usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
+  usernameEl.addEventListener("click", () => {
+    const role = usernameEl.dataset.role;
+    if(role === "admin") {
+      window.location.href = "Admin.php";
+    }
+    // nếu customer thì không làm gì
+  });
 }
 </script>
 

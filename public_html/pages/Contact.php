@@ -16,9 +16,9 @@ session_start(); // PHẢI ở đầu file
 
 <header>
   <div class="logo">FuturePhone</div>
+  <div class="menu-toggle" id="menuToggle">☰</div>
 
   <nav id="mainMenu">
-    <div class="menu-toggle" id="menuToggle">☰</div>
     
     <a class="nav-item" id="homeBtn" href="../FuturePhone.php">Home</a>
 
@@ -86,8 +86,6 @@ session_start(); // PHẢI ở đầu file
 // MENU NAVIGATION & MOBILE
 // ========================
 const homeBtn = document.getElementById("homeBtn");
-const phoneBtn = document.getElementById("phoneBtn");
-const phoneList = document.getElementById("phoneList");
 const menuToggle = document.getElementById("menuToggle");
 const menu = document.getElementById("mainMenu");
 
@@ -103,33 +101,36 @@ menuToggle.onclick = function() {
 };
 
 // Click Danh Sách Điện Thoại
-phoneBtn.addEventListener("click", function() {
-  phoneList.style.display = (phoneList.style.display === "none") ? "block" : "none";
-  phoneBtn.classList.add("active");
-  homeBtn.classList.remove("active");
+// DROPDOWN TOGGLE (Danh Sách Điện Thoại)
+const phoneBtn = document.getElementById('phoneBtn');
+const phoneDropdown = document.getElementById('phoneDropdown');
+const phoneDropdownWrapper = document.querySelector('.phone-dropdown');
+
+phoneBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  phoneDropdown.classList.toggle('show');
 });
 
-// Chọn hãng điện thoại chuyển trang
-const phoneItems = document.querySelectorAll("#phoneList li");
-phoneItems.forEach(item => {
-  item.addEventListener("click", function() {
-    const brand = item.getAttribute("data-brand");
-    window.location.href = `Brands.php?brand=${brand}`;
-  });
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  if (phoneDropdownWrapper && !phoneDropdownWrapper.contains(e.target)) {
+    phoneDropdown.classList.remove('show');
+  }
 });
 
 // CLICK VÀO USERNAME
-const usernameEl = document.querySelector('#mainMenu p.username');
+const usernameEl = document.querySelector('#mainMenu .username');
 
 if(usernameEl) {
-    usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
-    usernameEl.addEventListener("click", () => {
-        const role = usernameEl.dataset.role;
-        if(role === "admin") {
-            window.location.href = "Admin.php";
-        }
-        // nếu customer thì không làm gì
-    });
+  usernameEl.style.cursor = "pointer"; // hiển thị con trỏ tay khi hover
+  usernameEl.addEventListener("click", () => {
+    const role = usernameEl.dataset.role;
+    if(role === "admin") {
+      window.location.href = "Admin.php";
+    }
+    // nếu customer thì không làm gì
+  });
 }
 </script>
 
